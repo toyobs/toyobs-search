@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToyObs Search | Premium Global Search</title>
+    <meta name="description" content="ToyObs Search - Premium private worldwide search engine">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fffbeb',
+                            200: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            800: '#92400e',
+                        },
+                        blacklux: {
+                            900: '#050508',
+                            800: '#111118',
+                            700: '#1a1a24',
+                        }
+                    },
+                    fontFamily: {
+                        premium: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px rgba(245, 158, 11, 0.35)',
+                        'gold-glow-sm': '0 0 12px rgba(245, 158, 11, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-dark {
+                background: rgba(17,17,24,0.72);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(245,158,11,0.18);
+            }
+            .glass-light {
+                background: rgba(255,255,255,0.75);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border:1px solid rgba(217,119,6,0.22);
+            }
+            .text-gradient-gold {
+                background: linear-gradient(135deg,#fbbf24,#d97706);
+                -webkit-background-clip:text;
+                color:transparent;
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0%,100% {transform: translateY(0px);}
+                50% {transform: translateY(-10px);}
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display:none;
+            }
+        }
+    </style>
+</head>
+<body class="font-premium transition-all duration-700 bg-blacklux-900 dark bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] dark:from-blacklux-800 dark:to-blacklux-900 light:from-gray-50 light:to-white min-h-screen">
+<div id="app" class="min-h-screen flex flex-col">
+    <!-- Header Navbar VIP ToyObs -->
+    <header class="glass-dark dark:glass-dark light:glass-light sticky top-0 z-50 border-b dark:border-gold-800/20 border-gold-600/20">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-gem text-gold-500 text-2xl animate-float"></i>
+                <h1 class="text-xl font-bold text-gradient-gold">ToyObs <span class="text-white">SEARCH</span> <span class="text-xs uppercase tracking-widest opacity-70">PREMIUM</span></h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <!-- Language Select -->
+                <select id="langSelect" class="px-2 py-2 rounded-lg dark:bg-blacklux-700 bg-white dark:text-gold-400 text-gold-700 border dark:border-gold-600/30 border-gold-400/40 text-sm">
+                    <option value="en">English</option>
+                    <option value="zh-cn">简体中文</option>
+                    <option value="zh-tw">繁體中文</option>
+                </select>
+                <button id="toggleTheme" class="px-3 py-2 rounded-lg transition-all shadow-gold-glow-sm hover:shadow-gold-glow dark:bg-blacklux-700 bg-white dark:text-gold-400 text-gold-700 border dark:border-gold-600/30 border-gold-400/40">
+                    <i class="fa fa-moon-o dark:hidden"></i>
+                    <i class="fa fa-sun-o hidden dark:inline"></i>
+                    <span class="ml-1 text-sm" data-i18n="theme">Theme</span>
+                </button>
+                <button id="openSettingBtn" class="px-3 py-2 rounded-lg transition-all dark:bg-blacklux-700 bg-white dark:text-gold-400 text-gold-700 border dark:border-gold-600/30 border-gold-400/40 hover:shadow-gold-glow-sm">
+                    <i class="fa fa-cog"></i> <span data-i18n="settings">Settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Search Center -->
+    <main class="flex-grow flex flex-col justify-center items-center px-4 py-10">
+        <div class="w-full max-w-3xl">
+            <!-- Brand Logo Area ToyObs -->
+            <div class="text-center mb-10">
+                <div class="inline-block p-4 rounded-full shadow-gold-glow dark:bg-blacklux-800 bg-gray-100 mb-4">
+                    <i class="fa fa-search text-5xl text-gradient-gold"></i>
+                </div>
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-black dark:text-white text-gray-800">ToyObs<span class="text-gradient-gold">SEARCH</span></h2>
+                <p class="dark:text-gray-400 text-gray-600 mt-2" data-i18n="slogan">Premium Private Global Search Engine • Worldwide</p>
+            </div>
+
+            <!-- Search Input Box -->
+            <div class="relative">
+                <div class="glass-dark dark:glass-dark light:glass-light rounded-2xl shadow-gold-glow overflow-hidden">
+                    <div class="flex items-center">
+                        <input id="searchInput" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search the web globally... Press Enter to search"
+                               class="flex-grow px-5 py-5 text-lg bg-transparent outline-none dark:text-white text-gray-900 placeholder:dark:text-gray-400 placeholder:text-gray-500">
+                        <button id="searchBtn" class="px-6 py-5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-semibold transition-all">
+                            <i class="fa fa-search mr-1"></i> <span data-i18n="search">SEARCH</span>
+                        </button>
+                        <button id="toggleAdvancedBtn" class="px-4 py-5 dark:text-gold-400 text-gold-700 hover:bg-black/10 dark:hover:bg-white/5 transition-all">
+                            <i class="fa fa-sliders"></i> <span data-i18n="advanced">Advanced</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Advanced Search Panel -->
+                <div id="advancedPanel" class="hidden mt-3 glass-dark dark:glass-dark light:glass-light rounded-xl p-5 shadow-gold-glow-sm">
+                    <h3 class="font-bold dark:text-gold-400 text-gold-700 mb-3"><i class="fa fa-filter"></i> <span data-i18n="advTitle">Advanced Search Options</span></h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="dark:text-gray-300 text-gray-700 block mb-1" data-i18n="timeRange">Time Range</label>
+                            <select id="advTime" class="w-full rounded-lg px-3 py-2 dark:bg-blacklux-800 bg-gray-100 dark:text-white">
+                                <option value="" data-i18n="timeAny">Any Time</option>
+                                <option value="d" data-i18n="timeDay">Past Day</option>
+                                <option value="w" data-i18n="timeWeek">Past Week</option>
+                                <option value="m" data-i18n="timeMonth">Past Month</option>
+                                <option value="y" data-i18n="timeYear">Past Year</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="dark:text-gray-300 text-gray-700 block mb-1" data-i18n="region">Region</label>
+                            <select id="advRegion" class="w-full rounded-lg px-3 py-2 dark:bg-blacklux-800 bg-gray-100 dark:text-white">
+                                <option value="" data-i18n="regionGlobal">Global</option>
+                                <option value="us">United States</option>
+                                <option value="eu">Europe</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="ca">Canada</option>
+                                <option value="au">Australia</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="dark:text-gray-300 text-gray-700 block mb-1" data-i18n="fileType">File Type</label>
+                            <select id="advFileType" class="w-full rounded-lg px-3 py-2 dark:bg-blacklux-800 bg-gray-100 dark:text-white">
+                                <option value="" data-i18n="fileAll">All Files</option>
+                                <option value="pdf">PDF Documents</option>
+                                <option value="doc">DOC / DOCX</option>
+                                <option value="xls">Spreadsheet</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="dark:text-gray-300 text-gray-700 block mb-1" data-i18n="safeFilter">Safe Filter</label>
+                            <select id="advSafe" class="w-full rounded-lg px-3 py-2 dark:bg-blacklux-800 bg-gray-100 dark:text-white">
+                                <option value="0" data-i18n="safeOff">Off</option>
+                                <option value="1" data-i18n="safeMid">Moderate</option>
+                                <option value="2" data-i18n="safeStrict">Strict</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="suggestBox" class="hidden mt-2 glass-dark dark:glass-dark light:glass-light rounded-xl overflow-hidden shadow-lg max-h-60 overflow-y-auto scrollbar-hide">
+                    <div id="historyList"></div>
+                </div>
+            </div>
+
+            <!-- Quick External Sites -->
+            <div class="mt-10">
+                <p class="text-center dark:text-gray-400 text-gray-600 text-sm mb-3" data-i18n="quickAccess">Quick Access Popular Global Sites</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a target="_blank" href="https://youtube.com" class="glass-dark dark:glass-dark light:glass-light px-4 py-3 rounded-xl hover:shadow-gold-glow-sm transition-all dark:text-white text-gray-800 text-sm">
+                        <i class="fa fa-youtube-play text-red-500 mr-1"></i> YouTube
+                    </a>
+                    <a target="_blank" href="https://github.com" class="glass-dark dark:glass-dark light:glass-light px-4 py-3 rounded-xl hover:shadow-gold-glow-sm transition-all dark:text-white text-gray-800 text-sm">
+                        <i class="fa fa-github mr-1"></i> GitHub
+                    </a>
+                    <a target="_blank" href="https://wikipedia.org" class="glass-dark dark:glass-dark light:glass-light px-4 py-3 rounded-xl hover:shadow-gold-glow-sm transition-all dark:text-white text-gray-800 text-sm">
+                        <i class="fa fa-book mr-1"></i> Wikipedia
+                    </a>
+                    <a target="_blank" href="https://reddit.com" class="glass-dark dark:glass-dark light:glass-light px-4 py-3 rounded-xl hover:shadow-gold-glow-sm transition-all dark:text-white text-gray-800 text-sm">
+                        <i class="fa fa-reddit-alien text-orange-500 mr-1"></i> Reddit
+                    </a>
+                    <a target="_blank" href="https://duckduckgo.com" class="glass-dark dark:glass-dark light:glass-light px-4 py-3 rounded-xl hover:shadow-gold-glow-sm transition-all dark:text-white text-gray-800 text-sm">
+                        <i class="fa fa-shield mr-1"></i> DuckDuckGo
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search History Section -->
+            <div class="mt-10">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="dark:text-gold-400 text-gold-700 font-medium"><i class="fa fa-clock-o"></i> <span data-i18n="recentHistory">Recent Search History</span></h4>
+                    <button id="clearHistoryBtn" class="text-xs dark:text-gray-400 text-gray-500 hover:text-red-500" data-i18n="clearAll">Clear All</button>
+                </div>
+                <div id="recentHistoryWrap" class="glass-dark dark:glass-dark light:glass-light rounded-xl p-4 min-h-[60px]">
+                    <div id="recentHistoryContainer" class="flex flex-wrap gap-2"></div>
+                    <div id="noHistoryTip" class="dark:text-gray-500 text-gray-400 text-sm text-center py-2" data-i18n="noHistory">No search history yet</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Setting Modal -->
+    <div id="settingModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="modalOverlay"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg glass-dark dark:glass-dark light:glass-light rounded-2xl shadow-gold-glow p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gradient-gold"><i class="fa fa-cog"></i> <span data-i18n="vipSettings">ToyObs Search VIP Settings</span></h3>
+                <button id="closeSettingBtn" class="text-2xl dark:text-gray-400 text-gray-600 hover:text-gold-500">&times;</button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block dark:text-gray-300 text-gray-700 mb-1" data-i18n="fontSize">Font Size</label>
+                    <input type="range" id="fontSizeSlider" min="12" max="22" value="16" class="w-full">
+                    <span id="fontSizeValue" class="text-xs dark:text-gray-400">16px</span>
+                </div>
+                <div>
+                    <label class="block dark:text-gray-300 text-gray-700 mb-1" data-i18n="selEngine">Search Engine Target</label>
+                    <select id="searchEngineSelect" class="w-full rounded-lg px-3 py-2 dark:bg-blacklux-800 bg-gray-100 dark:text-white">
+                        <option value="duckduckgo">DuckDuckGo (Privacy • Default)</option>
+                        <option value="google">Google Search</option>
+                        <option value="bing">Bing International</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="dark:text-gray-300 text-gray-700" data-i18n="saveHistoryOpt">Save Search History Local</span>
+                    <input id="saveHistoryToggle" type="checkbox" checked class="w-5 h-5 accent-amber-500">
+                </div>
+                <div class="text-xs dark:text-gray-400 text-gray-500 pt-2 border-t dark:border-gold-800/20 border-gold-300/30">
+                    <p data-i18n="shortcutTip">Shortcuts: ENTER = Search | SHIFT+A = Open Advanced panel</p>
+                    <p data-i18n="footerNote">ToyObs Search — Static frontend search portal for overseas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 text-center text-xs dark:text-gray-500 text-gray-400">
+        <p data-i18n="footerText">ToyObs Search PREMIUM • Static Global Search Portal</p>
+    </footer>
+</div>
+
+<script>
+// ========== 多语言词典 ==========
+const i18nDict = {
+    "en": {
+        theme:"Theme",
+        settings:"Settings",
+        slogan:"Premium Private Global Search Engine • Worldwide",
+        searchPlaceholder:"Search the web globally... Press Enter to search",
+        search:"SEARCH",
+        advanced:"Advanced",
+        advTitle:"Advanced Search Options",
+        timeRange:"Time Range",
+        timeAny:"Any Time",
+        timeDay:"Past Day",
+        timeWeek:"Past Week",
+        timeMonth:"Past Month",
+        timeYear:"Past Year",
+        region:"Region",
+        regionGlobal:"Global",
+        fileType:"File Type",
+        fileAll:"All Files",
+        safeFilter:"Safe Filter",
+        safeOff:"Off",
+        safeMid:"Moderate",
+        safeStrict:"Strict",
+        quickAccess:"Quick Access Popular Global Sites",
+        recentHistory:"Recent Search History",
+        clearAll:"Clear All",
+        noHistory:"No search history yet",
+        vipSettings:"ToyObs Search VIP Settings",
+        fontSize:"Font Size",
+        selEngine:"Search Engine Target",
+        saveHistoryOpt:"Save Search History Local",
+        shortcutTip:"Shortcuts: ENTER = Search | SHIFT+A = Open Advanced panel",
+        footerNote:"ToyObs Search — Static frontend search portal for overseas.",
+        footerText:"ToyObs Search PREMIUM • Static Global Search Portal"
+    },
+    "zh-cn": {
+        theme:"主题",
+        settings:"设置",
+        slogan:"高级隐私全球搜索引擎 · 面向全球",
+        searchPlaceholder:"全网搜索，按下回车开始搜索",
+        search:"搜索",
+        advanced:"高级",
+        advTitle:"高级搜索选项",
+        timeRange:"时间范围",
+        timeAny:"全部时间",
+        timeDay:"过去一天",
+        timeWeek:"过去一周",
+        timeMonth:"过去一月",
+        timeYear:"过去一年",
+        region:"地区",
+        regionGlobal:"全球",
+        fileType:"文件类型",
+        fileAll:"全部文件",
+        safeFilter:"安全过滤",
+        safeOff:"关闭",
+        safeMid:"中等",
+        safeStrict:"严格",
+        quickAccess:"快速访问热门全球网站",
+        recentHistory:"最近搜索记录",
+        clearAll:"清空全部",
+        noHistory:"暂无搜索记录",
+        vipSettings:"ToyObs Search VIP设置",
+        fontSize:"字体大小",
+        selEngine:"目标搜索引擎",
+        saveHistoryOpt:"本地保存搜索历史",
+        shortcutTip:"快捷键：回车搜索 | Shift+A打开高级面板",
+        footerNote:"ToyObs Search — 面向海外的静态搜索门户",
+        footerText:"ToyObs Search PREMIUM • 静态全球搜索门户"
+    },
+    "zh-tw": {
+        theme:"主題",
+        settings:"設定",
+        slogan:"高級隱私全球搜尋引擎 · 面向全球",
+        searchPlaceholder:"網路搜尋，按下Enter開始搜尋",
+        search:"搜尋",
+        advanced:"進階",
+        advTitle:"進階搜尋選項",
+        timeRange:"時間範圍",
+        timeAny:"全部時間",
+        timeDay:"過去一天",
+        timeWeek:"過去一週",
+        timeMonth:"過去一個月",
+        timeYear:"過去一年",
+        region:"地區",
+        regionGlobal:"全球",
+        fileType:"檔案類型",
+        fileAll:"全部檔案",
+        safeFilter:"安全過濾",
+        safeOff:"關閉",
+        safeMid:"中等",
+        safeStrict:"嚴格",
+        quickAccess:"快速存取熱門全球網站",
+        recentHistory:"最近搜尋紀錄",
+        clearAll:"清空全部",
+        noHistory:"尚無搜尋紀錄",
+        vipSettings:"ToyObs Search VIP設定",
+        fontSize:"字體大小",
+        selEngine:"目標搜尋引擎",
+        saveHistoryOpt:"本機儲存搜尋紀錄",
+        shortcutTip:"快速鍵：Enter搜尋 | Shift+A開啟進階面板",
+        footerNote:"ToyObs Search — 面向海外的靜態搜尋入口",
+        footerText:"ToyObs Search PREMIUM • 靜態全球搜尋入口"
+    }
+};
+
+// 切换语言函数
+let currentLang = localStorage.getItem("toyobs_lang") || "en";
+const langSelect = document.getElementById("langSelect");
+
+function applyLanguage(langCode){
+    if(!i18nDict[langCode]) langCode = "en";
+    currentLang = langCode;
+    localStorage.setItem("toyobs_lang",langCode);
+    langSelect.value = langCode;
+    const dict = i18nDict[langCode];
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.getAttribute("data-i18n");
+        if(dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+        const key = el.getAttribute("data-i18n-placeholder");
+        if(dict[key]) el.placeholder = dict[key];
+    });
+    document.documentElement.lang = langCode;
+}
+langSelect.onchange = e=> applyLanguage(e.target.value);
+
+// Global State
+const state = {
+    isDark:true,
+    history: JSON.parse(localStorage.getItem("toyobs_search_history") || "[]"),
+    saveHistory: localStorage.getItem("toyobs_save_history") !== "false",
+    fontSize: Number(localStorage.getItem("toyobs_fontsize") || 16),
+    engine: localStorage.getItem("toyobs_engine") || "duckduckgo"
+}
+
+// DOM Elements
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const toggleAdvancedBtn = document.getElementById("toggleAdvancedBtn");
+const advancedPanel = document.getElementById("advancedPanel");
+const toggleTheme = document.getElementById("toggleTheme");
+const openSettingBtn = document.getElementById("openSettingBtn");
+const settingModal = document.getElementById("settingModal");
+const closeSettingBtn = document.getElementById("closeSettingBtn");
+const modalOverlay = document.getElementById("modalOverlay");
+const recentHistoryContainer = document.getElementById("recentHistoryContainer");
+const noHistoryTip = document.getElementById("noHistoryTip");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+const fontSizeSlider = document.getElementById("fontSizeSlider");
+const fontSizeValue = document.getElementById("fontSizeValue");
+const searchEngineSelect = document.getElementById("searchEngineSelect");
+const saveHistoryToggle = document.getElementById("saveHistoryToggle");
+
+// Init Load
+applyLanguage(currentLang);
+document.documentElement.classList.toggle('dark', state.isDark);
+applyFontSize();
+renderHistory();
+fontSizeSlider.value = state.fontSize;
+fontSizeValue.innerText = state.fontSize + "px";
+searchEngineSelect.value = state.engine;
+saveHistoryToggle.checked = state.saveHistory;
+
+// Theme Toggle
+toggleTheme.onclick = ()=>{
+    state.isDark = !state.isDark;
+    document.documentElement.classList.toggle('dark', state.isDark);
+}
+
+// Advanced Panel Toggle
+toggleAdvancedBtn.onclick = ()=>{
+    advancedPanel.classList.toggle('hidden');
+}
+
+// Settings Modal
+openSettingBtn.onclick = ()=> settingModal.classList.remove("hidden");
+[closeSettingBtn, modalOverlay].forEach(el=> el.onclick = ()=> settingModal.classList.add("hidden"));
+
+// Font Size
+fontSizeSlider.oninput = function(){
+    state.fontSize = Number(this.value);
+    fontSizeValue.innerText = state.fontSize + "px";
+    localStorage.setItem("toyobs_fontsize", state.fontSize);
+    applyFontSize();
+}
+function applyFontSize(){
+    document.body.style.fontSize = state.fontSize + "px";
+}
+
+// Engine Select
+searchEngineSelect.onchange = function(){
+    state.engine = this.value;
+    localStorage.setItem("toyobs_engine", state.engine);
+}
+
+saveHistoryToggle.onchange = function(){
+    state.saveHistory = this.checked;
+    localStorage.setItem("toyobs_save_history", state.saveHistory);
+}
+
+// Build real search url for overseas
+function buildSearchUrl(query){
+    const advTime = document.getElementById("advTime").value;
+    const advRegion = document.getElementById("advRegion").value;
+    const advFileType = document.getElementById("advFileType").value;
+    const advSafe = document.getElementById("advSafe").value;
+    let url = "";
+    if(state.engine === "duckduckgo"){
+        url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+        if(advTime) url += `&t=${advTime}`;
+        if(advRegion) url += `&kl=${advRegion}`;
+        if(advSafe) url += `&kp=${advSafe}`;
+    }else if(state.engine === "google"){
+        url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+        if(advTime) url += `&tbs=qdr:${advTime}`;
+        if(advSafe) url += `&safe=${advSafe>0?"active":"off"}`;
+    }else if(state.engine === "bing"){
+        url = `https://www.bing.com/search?q=${encodeURIComponent(query)}`;
+        if(advTime) url += `&tbs=${advTime}`;
+    }
+    return url;
+}
+
+// Perform search
+function doSearch(){
+    const q = searchInput.value.trim();
+    if(!q) return;
+    if(state.saveHistory){
+        state.history = state.history.filter(h=>h!==q);
+        state.history.unshift(q);
+        state.history = state.history.slice(0,16);
+        localStorage.setItem("toyobs_search_history", JSON.stringify(state.history));
+        renderHistory();
+    }
+    const targetUrl = buildSearchUrl(q);
+    window.open(targetUrl,"_blank");
+}
+
+searchBtn.onclick = doSearch;
+searchInput.onkeydown = (e)=>{
+    if(e.key === "Enter") doSearch();
+    if(e.shiftKey && e.key.toLowerCase()==='a'){
+        advancedPanel.classList.toggle('hidden');
+    }
+}
+
+// History Render
+function renderHistory(){
+    if(state.history.length ===0){
+        noHistoryTip.classList.remove("hidden");
+        recentHistoryContainer.innerHTML = "";
+        return;
+    }
+    noHistoryTip.classList.add("hidden");
+    recentHistoryContainer.innerHTML = state.history.map(item=>`
+        <button class="history-item px-3 py-1.5 rounded-lg dark:bg-gold-800/20 bg-gold-100 dark:text-gold-300 text-gold-800 text-xs hover:shadow-gold-glow-sm" data-q="${item}">${item}</button>
+    `).join("");
+    document.querySelectorAll(".history-item").forEach(btn=>{
+        btn.onclick = ()=>{
+            searchInput.value = btn.dataset.q;
+            doSearch();
+        }
+    })
+}
+
+clearHistoryBtn.onclick = ()=>{
+    state.history = [];
+    localStorage.removeItem("toyobs_search_history");
+    renderHistory();
+}
+</script>
+</body>
+</html>
